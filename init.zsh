@@ -65,6 +65,8 @@ p6df::modules::heroku::aliases::init() {
 p6df::modules::heroku::external::brews() {
 
   p6df::core::homebrew::cmd::brew tap heroku/brew
+
+  p6df::core::homebrew::cmd::brew trust heroku/brew
   p6df::core::homebrew::cli::brew::install heroku
 
   p6_return_void
@@ -79,15 +81,15 @@ p6df::modules::heroku::external::brews() {
 ######################################################################
 p6df::modules::heroku::langs() {
 
-  heroku plugins:install heroku-accounts
-  heroku plugins:install heroku-cli-deploy
-  heroku plugins:install heroku-cli-diff
-  heroku plugins:install heroku-connect-plugin
-  heroku plugins:install heroku-dyno-types
-  heroku plugins:install heroku-kafka
-  heroku plugins:install heroku-pg-extras
-  heroku plugins:install heroku-postgresql
-  heroku plugins:install heroku-slugs
+  command heroku plugins:install heroku-accounts
+  command heroku plugins:install heroku-cli-deploy
+  command heroku plugins:install heroku-cli-diff
+  command heroku plugins:install heroku-connect-plugin
+  command heroku plugins:install heroku-dyno-types
+  command heroku plugins:install heroku-kafka
+  command heroku plugins:install heroku-pg-extras
+  command heroku plugins:install heroku-postgresql
+  command heroku plugins:install heroku-slugs
 
   p6_return_void
 }
